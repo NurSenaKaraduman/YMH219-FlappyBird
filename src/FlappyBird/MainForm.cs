@@ -59,7 +59,7 @@ internal sealed class GameCanvas : Control
         g.FillPolygon(Brushes.DarkOrange, [new PointF(Bird.X + 28, game.Player.Y + 14), new PointF(Bird.X + 40, game.Player.Y + 18), new PointF(Bird.X + 28, game.Player.Y + 22)]);
         if (game.State != GameState.Playing)
         {
-            using var shade = new SolidBrush(Color.FromArgb(180, 24, 39, 69)); g.FillRectangle(shade, 280, 135, 390, 105);
+            using var shade = new SolidBrush(Color.FromArgb(180, 24, 39, 69)); g.FillRectangle(shade, 260, 135, 450, 105);
             using var title = new Font("Segoe UI", 22, FontStyle.Bold); using var small = new Font("Segoe UI", 11);
             g.DrawString(game.State == GameState.Ready ? "Uçmaya hazır mısın?" : "GAME OVER", title, Brushes.White, 308, 148);
             g.DrawString("Boşluk: başla / zıpla   •   R: yeniden başlat", small, Brushes.White, 307, 199);
