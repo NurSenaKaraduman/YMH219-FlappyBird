@@ -10,7 +10,7 @@ public sealed class MainForm : AppForm
     private bool spaceHeld;
     public MainForm() : base("Flappy Bird", "Boşluk / Yukarı: zıpla    •    R: yeni oyun    •    F12: ekran görüntüsü")
     {
-        score = LabelAt("SKOR  0", 26, 120, 540); score.Font = new Font(Font.FontFamily, 15, FontStyle.Bold);
+        score = LabelAt("SKOR  0", 26, 120, 540, 42); score.Font = new Font(Font.FontFamily, 15, FontStyle.Bold);
         ButtonAt("Yeni Oyun / Yeniden Başlat", 640, 114, 334, StartGame);
         canvas = new GameCanvas(Game) { Bounds = new Rectangle(25, 171, 950, 430) }; Controls.Add(canvas);
         timer.Tick += (_, _) => Advance();
@@ -59,10 +59,10 @@ internal sealed class GameCanvas : Control
         g.FillPolygon(Brushes.DarkOrange, [new PointF(Bird.X + 28, game.Player.Y + 14), new PointF(Bird.X + 40, game.Player.Y + 18), new PointF(Bird.X + 28, game.Player.Y + 22)]);
         if (game.State != GameState.Playing)
         {
-            using var shade = new SolidBrush(Color.FromArgb(180, 24, 39, 69)); g.FillRectangle(shade, 260, 135, 450, 105);
+            using var shade = new SolidBrush(Color.FromArgb(180, 24, 39, 69)); g.FillRectangle(shade, 260, 135, 450, 118);
             using var title = new Font("Segoe UI", 22, FontStyle.Bold); using var small = new Font("Segoe UI", 11);
             g.DrawString(game.State == GameState.Ready ? "Uçmaya hazır mısın?" : "GAME OVER", title, Brushes.White, 308, 148);
-            g.DrawString("Boşluk: başla / zıpla   •   R: yeniden başlat", small, Brushes.White, 307, 199);
+            g.DrawString("Boşluk: başla / zıpla   •   R: yeniden başlat", small, Brushes.White, 307, 210);
         }
     }
 }

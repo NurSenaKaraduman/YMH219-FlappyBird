@@ -1,13 +1,12 @@
 # Manuel kontrol planı
 
-Her maddeyi gerçek uygulamada deneyip sonucu işaretle. Derlenmesi, tüm cihaz testlerinin yapılmış olması anlamına gelmez.
+İşaretli maddeler gerçek uygulamada denendi; işaretsiz olanlar henüz denenmedi.
 
-- [ ] Boşluk veya Yukarı ile zıplama; yer çekimiyle düşüş.
-- [ ] Üç hareketli engel çifti ve ekran dışındaki engelin yeniden konumlanması.
-- [ ] Engel, zemin veya tavan çarpışmasında Game Over.
-- [ ] Her engelden bir kez skor; skorla sınırlı hız artışı.
-- [ ] Yeni Oyun düğmesi veya R ile yeniden başlatma.
+- [x] Boşluk veya Yukarı ile zıplama; yer çekimiyle düşüş.
+- [x] Üç hareketli engel çifti ve ekran dışındaki engelin yeniden konumlanması.
+- [x] Engel, zemin veya tavan çarpışmasında Game Over.
+- [x] Her engelden bir kez skor; skorla sınırlı hız artışı.
+- [x] Yeni Oyun düğmesi veya R ile yeniden başlatma.
 
-- [ ] Uygulamayı kapatıp tekrar aç; hata veya açık kalan cihaz var mı kontrol et.
-- [ ] F12 ile iki PNG kaydet; README bağlantılarının GitHub’da açıldığını doğrula.
-- [ ] Başka bir Windows bilgisayarda temiz klondan çalıştır.
+- [ ] Başka bir Windows bilgisayarda temiz klondan çalıştırma (30 Kasım'dan önce yapılacak).
+- [ ] README ekran görüntülerinin GitHub'da açıldığını doğrula.

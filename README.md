@@ -9,14 +9,13 @@ Nesne Tabanlı Programlama (YMH219)
 
 ## Teknolojiler
 
-C# / .NET 10 / Windows Forms / System.Windows.Forms.Timer. Harici NuGet paketi yoktur.
+C# / .NET 10 / Windows Forms / `System.Windows.Forms.Timer`. Harici NuGet paketi yok.
 
 ## Kurulum ve çalıştırma
 
-- Windows 10/11 x64, .NET 10 SDK ve Visual Studio 2026 (.NET masaüstü geliştirme) gerekir. Visual Studio 2022 yerine .NET 10 destekleyen Visual Studio kullanın.
-- Depoyu klonlayın veya ZIP içeriğini bir klasöre çıkarın.
-- `FlappyBird.slnx` dosyasını Visual Studio ile açın; NuGet geri yüklemesi tamamlanınca F5 ile çalıştırın.
-- Alternatif olarak `Calistir.cmd` dosyasına çift tıklayın. İlk NuGet geri yüklemesi internet gerektirir.
+- Windows 10/11 x64, .NET 10 SDK ve Visual Studio 2026 (.NET masaüstü geliştirme) gerekir.
+- Depoyu klonla, `FlappyBird.slnx` dosyasını Visual Studio ile aç ve F5 ile çalıştır. İlk açılışta NuGet paketlerini indirmek için internet gerekir.
+- Alternatif: `Calistir.cmd` dosyasına çift tıkla ya da terminalde:
 
 ```powershell
 dotnet run --project src/FlappyBird/FlappyBird.csproj
@@ -24,47 +23,42 @@ dotnet run --project src/FlappyBird/FlappyBird.csproj
 
 ## Temel özellikler
 
-- Boşluk veya Yukarı ile zıplama; yer çekimiyle düşüş.
-- Üç hareketli engel çifti ve ekran dışındaki engelin yeniden konumlanması.
-- Engel, zemin veya tavan çarpışmasında Game Over.
-- Her engelden bir kez skor; skorla sınırlı hız artışı.
-- Yeni Oyun düğmesi veya R ile yeniden başlatma.
+- Boşluk veya Yukarı ok ile zıplama; yer çekimiyle düşüş.
+- Üç hareketli engel çifti; ekran dışına çıkan engel yeniden konumlandırılır.
+- Engele, zemine veya tavana çarpınca Game Over.
+- Her engel geçildiğinde skor artar; skorla birlikte hız da (sınırlı) artar.
+- Yeni Oyun düğmesi veya R tuşu ile yeniden başlatma.
 
-## Kullanım
-
-1. Yeni Oyun düğmesine bas.
-2. Boşluk veya Yukarı tuşuna kısa kısa basarak aralıklardan geç.
-3. Çarpışınca R ile yeniden başlat.
-4. F12 ile ekran görüntüsünü kaydet.
-
-## Sınıf düzeni
+## Sınıf düzeni (`src/FlappyBird/`)
 
 | Dosya | Görevi |
 |---|---|
-| `src/FlappyBird/Game.cs` | Bird: konum ve hız; PipePair: engel dikdörtgenleri; Game: skor, durum ve Tick döngüsü. |
-| `src/FlappyBird/MainForm.cs` | Timer ve klavye olaylarını modele bağlar; GameCanvas oyunu çizer. |
-| `src/FlappyBird/Ui.cs` | Ortak görünüm, UI iş parçacığına dönüş ve F12 yerel PNG kaydı. |
+| `Game.cs` | `Bird` (konum, hız), `PipePair` (engel dikdörtgenleri), `Game` (skor, durum, Tick döngüsü) |
+| `MainForm.cs` | Timer ve klavye olaylarını oyuna bağlar; `GameCanvas` oyunu çizer |
+| `Ui.cs` | Ortak form görünümü ve F12 ile ekran görüntüsü |
 
 ## Ekran görüntüleri
 
-Aşağıdaki görüntüler çalışan WinForms arayüzünden alınmıştır. Test verileri kullanılmıştır; kişisel yüz fotoğrafı içermez.
+**Oyun sırasında (skor 2)**
 
-**Başlangıç ekranı**
-![Başlangıç ekranı](docs/screenshots/01-hazir.png)
+![Oyun sırasında](docs/screenshots/01-hazir.png)
 
-**Çarpışma sonrası Game Over**
-![Çarpışma sonrası Game Over](docs/screenshots/02-oyun-sonu.png)
+**Oyun sonu (skor 1)**
+
+![Oyun sonu](docs/screenshots/02-oyun-sonu.png)
+
+## Nasıl test ettim
+
+Oyunu elle oynayarak denedim: zıplama, çarpışma, skor, hız artışı, Yeni Oyun düğmesi ve R ile yeniden başlatma. Uygulamayı çarpınca kapatıp `Calistir.cmd` ile aynı terminalde tekrar açmaya çalışırken hata veriyordu; bu düzeltildi, artık aynı terminalde art arda açıp kapatabiliyorum. Ayrıca skor yazısının üstünün kesik görünmesi ve Game Over kutusundaki iki satırın üst üste binmesi fark edildi; `MainForm.cs` içinde skor etiketinin yüksekliği ve Game Over yazılarının konumu ayarlanarak düzeltildi, ekran görüntüleri düzeltmeden sonra yeniden alındı.
 
 ## Bilinen sınırlamalar ve geliştirme notları
 
-Fizik 16 ms zamanlayıcı adımına bağlıdır; yoğun sistem yükünde oyun yavaşlayabilir. Ses efekti ve kalıcı rekor yoktur; föyde isteğe bağlıdır.
+Fizik 16 ms'lik zamanlayıcıya bağlı; bilgisayar çok yüklüyse oyun yavaşlayabilir. Ses efekti ve kalıcı rekor yok (föyde isteğe bağlı).
+
+## Geliştirme süreci ve yapay zeka kullanımı
+
+Bu projede ChatGPT'den yardım aldım: proje iskeleti, dosya yapısı ve kodun büyük kısmı onunla, yaptıklarını açıklatarak hazırlandı. Uygulamayı kendi bilgisayarımda çalıştırıp denedim; denerken fark ettiğim sorunlar düzeltildi (ayrıntılar yukarıda). İlk sürüm 27 Kasım 2026'da yüklendi; sonraki commitler test sonrası düzeltmeleri, ekran görüntülerini ve belgeleri içerir.
 
 ## Kontrol
 
-Derleme: `dotnet build` komutunu proje klasöründe çalıştırın.
-Otomatik kontroller: `dotnet run --project tests`. Testler ilave test paketi gerektirmez.
-Manuel kontroller için [TEST_PLANI.md](docs/TEST_PLANI.md) dosyasını inceleyin.
-
-## Git ve teslim
-
-`bin/`, `obj/`, `.vs/`, kişisel `local-data/` ve çalışma kayıtları `.gitignore` ile dışarıda tutulur. Commitler gerçek geliştirme adımlarını kaydeder. Son teslim: **30 Kasım 2026, 23.59 (Türkiye)**. Classroom’a yalnızca kendi GitHub profil bağlantısı teslim edilir.
+Derleme: `dotnet build`. Otomatik kontroller: `dotnet run --project tests`. Elle test maddeleri için [TEST_PLANI.md](docs/TEST_PLANI.md) dosyasına bak.
