@@ -41,11 +41,11 @@ dotnet run --project src/FlappyBird/FlappyBird.csproj
 
 **Oyun sırasında (skor 2)**
 
-![Oyun sırasında](docs/screenshots/01-hazir.png)
+![Oyun sırasında](docs/screenshots/OrnekCalisma.png)
 
 **Oyun sonu (skor 1)**
 
-![Oyun sonu](docs/screenshots/02-oyun-sonu.png)
+![Oyun sonu](docs/screenshots/OyunSonu.png)
 
 ## Nasıl test ettim
 
