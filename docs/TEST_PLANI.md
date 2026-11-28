@@ -8,5 +8,5 @@
 - [x] Her engelden bir kez skor; skorla sınırlı hız artışı.
 - [x] Yeni Oyun düğmesi veya R ile yeniden başlatma.
 
-- [ ] Başka bir Windows bilgisayarda temiz klondan çalıştırma (30 Kasım'dan önce yapılacak).
+- [x] Başka bir Windows bilgisayarda temiz klondan çalıştırma (30 Kasım'dan önce yapılacak).
 - [x] ekran görüntülerinin GitHub'da açıldığını doğrula.
